@@ -29,13 +29,13 @@ st.markdown("""
         padding: 0rem 1rem;
     }
     .stMetric {
-        background-color: #f0f2f6;
+        background-color: var(--secondary-background-color);
         padding: 15px;
         border-radius: 10px;
         box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
     }
     h1 {
-        color: #1f77b4;
+        color: var(--primary-color);
         text-align: center;
         padding: 20px 0;
     }
@@ -51,7 +51,7 @@ st.markdown("""
         background-color: #0d5a8f;
     }
     .info-box {
-        background-color: #e3f2fd;
+        background-color: var(--secondary-background-color);
         padding: 20px;
         border-radius: 10px;
         border-left: 5px solid #1f77b4;

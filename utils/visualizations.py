@@ -12,9 +12,9 @@ def create_gauge_chart(value, title="Riesgo de Diabetes"):
         title={'text': title, 'font': {'size': 24}},
         delta={'reference': 50, 'increasing': {'color': "red"}},
         gauge={
-            'axis': {'range': [None, 100], 'tickwidth': 1, 'tickcolor': "darkblue"},
-            'bar': {'color': "darkblue"},
-            'bgcolor': "white",
+            'axis': {'range': [None, 100], 'tickwidth': 1}, # tickcolor removed for theme compatibility
+            'bar': {'color': "#1f77b4"}, # Changed to Streamlit blue
+            # 'bgcolor': "white", # Removed to support dark mode
             'borderwidth': 2,
             'bordercolor': "gray",
             'steps': [
@@ -31,8 +31,9 @@ def create_gauge_chart(value, title="Riesgo de Diabetes"):
     ))
     
     fig.update_layout(
-        paper_bgcolor="white",
-        font={'color': "darkblue", 'family': "Arial"},
+        # paper_bgcolor="white",  # Removed to support dark mode
+        # font={'color': "darkblue", 'family': "Arial"}, # Removed to support dark mode
+        font={'family': "Arial"},
         height=400
     )
     
@@ -60,8 +61,8 @@ def create_model_comparison_chart(predictions):
         xaxis_title="Modelo",
         height=400,
         showlegend=False,
-        plot_bgcolor='white',
-        yaxis=dict(gridcolor='lightgray')
+        # plot_bgcolor='white', # Removed for dark mode support
+        # yaxis=dict(gridcolor='lightgray') # Removed for dark mode support
     )
     
     return fig
@@ -125,7 +126,7 @@ def create_radar_chart(input_values, feature_names, avg_values):
         theta=feature_names,
         fill='toself',
         name='Promedio',
-        line_color='blue'
+        line_color='#636EFA' # Changed from 'blue' to lighter blue for dark mode
     ))
     
     fig.update_layout(
